@@ -59,7 +59,7 @@ flowchart LR
 | `pod-crash` (CrashLoopBackOff) | Falta la variable `DB_URL` | listar → logs | ✅ |
 | `pod-oom` (CrashLoopBackOff) | Límite de memoria (exit code 137) | listar (la última caída ya alcanzaba) | ✅ |
 
-**3 de 3 diagnósticos correctos** en una ejecución manual. No es una suite de evaluación automatizada (ver *Próximos pasos*).
+**3 de 3 diagnósticos correctos** en una ejecución manual contra el laboratorio.
 
 ## Decisiones de diseño
 
@@ -130,9 +130,8 @@ k8s-mcp-doctor/
     └── agente.py            # agente LangGraph (grafo ReAct)
 ```
 
-## Próximos pasos
+## Sobre este proyecto
 
-- Incluir el mensaje del estado de espera (`state.waiting.message`) en `listar_pods_con_errores`: no expira como los eventos.
-- Incluir el límite de memoria actual, para que la solución de OOM proponga un valor justificado.
-- Usar un ServiceAccount con RBAC de solo lectura en lugar de las credenciales del kubeconfig.
-- Más escenarios (por ejemplo, `CreateContainerConfigError` o probes que fallan) y evaluaciones automatizadas.
+Es un **laboratorio de aprendizaje**, pensado para practicar de punta a punta cómo se conectan estas tecnologías: Kubernetes, Terraform, MCP y agentes con LangGraph. El alcance es acotado a propósito: un clúster local, tres escenarios de falla y un agente de solo lectura.
+
+Por eso usa las credenciales del kubeconfig local. En un clúster real, el paso natural sería darle al servidor un ServiceAccount con permisos RBAC de solo lectura.
